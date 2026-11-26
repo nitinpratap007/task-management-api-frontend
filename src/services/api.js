@@ -108,11 +108,11 @@ export async function getTask(id) {
   return handleResponse(response);
 }
 
-export async function createTask(title, description, completed, dueDate) {
+export async function createTask(title, description, completed, dueDate, categoryId = null) {
   const response = await fetch(`${API_URL}/api/tasks`, {
     method: 'POST',
     headers: getHeaders(true),
-    body: JSON.stringify({ title, description, completed, dueDate }),
+    body: JSON.stringify({ title, description, completed, dueDate, categoryId }),
   });
   return handleResponse(response);
 }
@@ -136,5 +136,38 @@ export async function deleteTask(id) {
 
 export async function checkHealth() {
   const response = await fetch(`${API_URL}/api/health`);
+  return handleResponse(response);
+}
+
+// Categories
+export async function getCategories() {
+  const response = await fetch(`${API_URL}/api/categories`, { headers: getHeaders(true) });
+  return handleResponse(response);
+}
+export async function getCategory(id) {
+  const response = await fetch(`${API_URL}/api/categories/${encodeURIComponent(id)}`, { headers: getHeaders(true) });
+  return handleResponse(response);
+}
+export async function createCategory(name) {
+  const response = await fetch(`${API_URL}/api/categories`, {
+    method: 'POST',
+    headers: getHeaders(true),
+    body: JSON.stringify({ name }),
+  });
+  return handleResponse(response);
+}
+export async function updateCategory(id, name) {
+  const response = await fetch(`${API_URL}/api/categories/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    headers: getHeaders(true),
+    body: JSON.stringify({ name }),
+  });
+  return handleResponse(response);
+}
+export async function deleteCategory(id) {
+  const response = await fetch(`${API_URL}/api/categories/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+    headers: getHeaders(true),
+  });
   return handleResponse(response);
 }

@@ -65,6 +65,7 @@ Open http://localhost:5173/ in your browser.
 - User registration and login
 - JWT token storage in localStorage
 - View all tasks
+- Manage categories
 - View task details
 - Create new tasks
 - Edit existing tasks

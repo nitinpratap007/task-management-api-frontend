@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { getTask, createTask, updateTask } from '../services/api';
+import { getTask, createTask, updateTask, getCategories } from '../services/api';
 import LoadingSpinner from '../components/LoadingSpinner';
 import ErrorMessage from '../components/ErrorMessage';
 
@@ -13,16 +13,28 @@ function TaskFormPage() {
   const [description, setDescription] = useState('');
   const [completed, setCompleted] = useState(false);
   const [dueDate, setDueDate] = useState('');
+  const [categoryId, setCategoryId] = useState('');
+  const [categories, setCategories] = useState([]);
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(isEditMode);
   const [error, setError] = useState(null);
   const [fieldErrors, setFieldErrors] = useState({});
 
   useEffect(() => {
+    fetchCategories();
     if (isEditMode) {
       fetchTask();
     }
   }, [id]);
+
+  async function fetchCategories() {
+    try {
+      const data = await getCategories();
+      setCategories(data.data.categories || []);
+    } catch (err) {
+      // ignore; categories optional
+    }
+  }
 
   async function fetchTask() {
     setFetching(true);
@@ -33,6 +45,7 @@ function TaskFormPage() {
       setDescription(task.description || '');
       setCompleted(task.completed);
       setDueDate(task.dueDate ? new Date(task.dueDate).toISOString().slice(0, 16) : '');
+      setCategoryId(task.categoryId ? String(task.categoryId) : '');
     } catch (err) {
       if (err.status === 401) {
         localStorage.removeItem('token');
@@ -76,9 +89,10 @@ function TaskFormPage() {
           description: description.trim(),
           completed,
           dueDate: dueDate ? new Date(dueDate).toISOString() : null,
+          categoryId: categoryId ? Number(categoryId) : null,
         });
       } else {
-        await createTask(title.trim(), description.trim(), completed, dueDate ? new Date(dueDate).toISOString() : null);
+        await createTask(title.trim(), description.trim(), completed, dueDate ? new Date(dueDate).toISOString() : null, categoryId ? Number(categoryId) : null);
       }
       navigate('/tasks');
     } catch (err) {
@@ -142,6 +156,26 @@ function TaskFormPage() {
           />
           {fieldErrors.description && (
             <span className="field-error">{fieldErrors.description}</span>
+          )}
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="category">Category (optional)</label>
+          <select
+            id="category"
+            value={categoryId}
+            onChange={(e) => setCategoryId(e.target.value)}
+            disabled={loading}
+          >
+            <option value="">— None —</option>
+            {categories.map((c) => (
+              <option key={c.id} value={c.id}>{c.name}</option>
+            ))}
+          </select>
+          {categories.length === 0 && (
+            <small style={{ color: '#666', fontSize: '0.85rem' }}>
+              No categories yet. Create them on the Categories page.
+            </small>
           )}
         </div>
 

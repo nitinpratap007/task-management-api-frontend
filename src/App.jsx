@@ -9,6 +9,7 @@ import ResetPasswordPage from './pages/ResetPasswordPage';
 import TaskListPage from './pages/TaskListPage';
 import TaskDetailsPage from './pages/TaskDetailsPage';
 import TaskFormPage from './pages/TaskFormPage';
+import CategoryListPage from './pages/CategoryListPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 function App() {
@@ -27,6 +28,7 @@ function App() {
           <Route path="/tasks/new" element={<TaskFormPage />} />
           <Route path="/tasks/:id" element={<TaskDetailsPage />} />
           <Route path="/tasks/:id/edit" element={<TaskFormPage />} />
+           <Route path="/categories" element={<CategoryListPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>

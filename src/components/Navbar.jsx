@@ -19,6 +19,7 @@ function Navbar() {
           <>
             <Link to="/tasks">Tasks</Link>
             <Link to="/tasks/new">New Task</Link>
+            <Link to="/categories">Categories</Link>
             <button onClick={handleLogout} className="btn btn-logout">Logout</button>
           </>
         ) : (
