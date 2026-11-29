@@ -34,7 +34,7 @@ function RegisterPage() {
       // WA-5: No token returned — account is unverified
       // User must verify email before logging in
       navigate('/login', {
-        state: { message: 'Registration successful! Please check your email to verify your account before logging in.' }
+        state: { message: data?.data?.user?.isVerified ? 'Registration successful! You can now log in.' : 'Registration successful! Please check your email to verify your account before logging in.' }
       });
     } catch (err) {
       if (err.data && err.data.errors) {
